@@ -91,6 +91,7 @@
     border-bottom-color:var(--brass);
   }
 
+  [data-only][hidden]{display:none !important;}
   section{padding:40px 20px;scroll-margin-top:48px;}
   section.alt{background:var(--paper-dim);}
 
@@ -377,6 +378,13 @@
         <div class="ext-note">Opens partner site</div>
       </div>
 
+      <div class="platform-card" data-only="MX" hidden>
+        <div class="name">PriceTravel</div>
+        <div class="desc">Hotels, flights and vacation packages, built for travelers in Mexico.</div>
+        <a class="go" data-link-id="pricetravel" href="https://ogsib.com/g/z4cgp2zr4d6d70b4f456309f617b02/" target="_blank" rel="noopener">Book on PriceTravel ↗</a>
+        <div class="ext-note">Opens partner site</div>
+      </div>
+
       <div class="platform-card">
         <div class="name">Kayak</div>
         <div class="desc">A powerful search engine that compares prices across hundreds of travel sites at once.</div>
@@ -524,7 +532,7 @@
 </script>
 <script type="text/javascript">
 (function() {
-  var SKIP_WORDS = ['stay atlas', 'booking.com', 'agoda', 'expedia', 'hotels.com', 'vrbo', 'trip.com', 'kayak', 'intui.travel', 'getyourguide', 'safetywing', 'kiwitaxi', 'wegotrip'];
+  var SKIP_WORDS = ['stay atlas', 'booking.com', 'agoda', 'expedia', 'hotels.com', 'vrbo', 'trip.com', 'kayak', 'intui.travel', 'getyourguide', 'safetywing', 'kiwitaxi', 'wegotrip', 'pricetravel'];
   function isSkippable(text) {
     var clean = text.trim().toLowerCase();
     return SKIP_WORDS.indexOf(clean) !== -1;
@@ -596,6 +604,31 @@
       });
     })
     .catch(function() {});
+})();
+</script>
+<!-- country-only partners: cards with data-only="MX" etc. Test with ?region=mx or ?region=br -->
+<script type="text/javascript">
+(function() {
+  var ZONES = {
+    MX: ['America/Mexico_City', 'America/Cancun', 'America/Merida', 'America/Monterrey', 'America/Matamoros', 'America/Chihuahua', 'America/Ciudad_Juarez', 'America/Ojinaga', 'America/Mazatlan', 'America/Bahia_Banderas', 'America/Hermosillo', 'America/Tijuana'],
+    BR: ['America/Sao_Paulo', 'America/Bahia', 'America/Fortaleza', 'America/Recife', 'America/Maceio', 'America/Belem', 'America/Araguaina', 'America/Santarem', 'America/Manaus', 'America/Cuiaba', 'America/Campo_Grande', 'America/Porto_Velho', 'America/Boa_Vista', 'America/Rio_Branco', 'America/Eirunepe', 'America/Noronha']
+  };
+  var LANGS = { MX: ['es-mx'], BR: ['pt-br'] };
+  var forced = '';
+  try { forced = (new URLSearchParams(window.location.search).get('region') || '').toUpperCase(); } catch (e) {}
+  var tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var langs = [];
+  try { langs = (navigator.languages || [navigator.language]).map(function(l) { return String(l).toLowerCase(); }); } catch (e) {}
+  function inCountry(cc) {
+    if (forced) return forced === cc;
+    if ((ZONES[cc] || []).indexOf(tz) !== -1) return true;
+    return (LANGS[cc] || []).some(function(l) { return langs.indexOf(l) !== -1; });
+  }
+  document.querySelectorAll('[data-only]').forEach(function(el) {
+    var list = el.getAttribute('data-only').split(',');
+    if (list.some(function(cc) { return inCountry(cc.trim()); })) el.removeAttribute('hidden');
+  });
 })();
 </script>
 <!-- region mode: partners for Russia/Belarus -->

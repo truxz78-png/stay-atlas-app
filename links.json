@@ -114,6 +114,17 @@
       "pagina_oficial": "https://wegotrip.com",
       "active": "principal",
       "consecutive_failures": 0
+    },
+    "pricetravel": {
+      "name": "PriceTravel",
+      "principal": "https://ogsib.com/g/z4cgp2zr4d6d70b4f456309f617b02/",
+      "respaldo": null,
+      "pagina_oficial": "https://www.pricetravel.com/",
+      "solo_pais": [
+        "MX"
+      ],
+      "active": "principal",
+      "consecutive_failures": 0
     }
   }
 }
