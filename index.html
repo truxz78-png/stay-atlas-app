@@ -385,6 +385,20 @@
         <div class="ext-note">Opens partner site</div>
       </div>
 
+      <div class="platform-card" data-only="MX,BR" hidden>
+        <div class="name">Barceló</div>
+        <div class="desc">Hotels and all-inclusive resorts from Barceló, from Punta Cana to the Mexican Caribbean.</div>
+        <a class="go" data-link-id="barcelo" href="https://rzekl.com/g/vpzo6yorzq6d70b4f456465bc89443/" target="_blank" rel="noopener">Book on Barceló ↗</a>
+        <div class="ext-note">Opens partner site</div>
+      </div>
+
+      <div class="platform-card" data-only="SK,CZ" hidden>
+        <div class="name">Hauzi</div>
+        <div class="desc">Cottages, apartments, guesthouses and hotels across Slovakia and the Czech Republic.</div>
+        <a class="go" data-link-id="hauzi" href="https://rcpsj.com/g/i2t75blbqed2f8e3e048da5f34c616/" target="_blank" rel="noopener">Book on Hauzi ↗</a>
+        <div class="ext-note">Opens partner site</div>
+      </div>
+
       <div class="platform-card">
         <div class="name">Kayak</div>
         <div class="desc">A powerful search engine that compares prices across hundreds of travel sites at once.</div>
@@ -532,7 +546,7 @@
 </script>
 <script type="text/javascript">
 (function() {
-  var SKIP_WORDS = ['stay atlas', 'booking.com', 'agoda', 'expedia', 'hotels.com', 'vrbo', 'trip.com', 'kayak', 'intui.travel', 'getyourguide', 'safetywing', 'kiwitaxi', 'wegotrip', 'pricetravel'];
+  var SKIP_WORDS = ['stay atlas', 'booking.com', 'agoda', 'expedia', 'hotels.com', 'vrbo', 'trip.com', 'kayak', 'intui.travel', 'getyourguide', 'safetywing', 'kiwitaxi', 'wegotrip', 'pricetravel', 'barceló', 'barcelo', 'hauzi'];
   function isSkippable(text) {
     var clean = text.trim().toLowerCase();
     return SKIP_WORDS.indexOf(clean) !== -1;
@@ -606,14 +620,16 @@
     .catch(function() {});
 })();
 </script>
-<!-- country-only partners: cards with data-only="MX" etc. Test with ?region=mx or ?region=br -->
+<!-- country-only partners: cards with data-only="MX" etc. Test with ?region=mx, br, sk or cz -->
 <script type="text/javascript">
 (function() {
   var ZONES = {
     MX: ['America/Mexico_City', 'America/Cancun', 'America/Merida', 'America/Monterrey', 'America/Matamoros', 'America/Chihuahua', 'America/Ciudad_Juarez', 'America/Ojinaga', 'America/Mazatlan', 'America/Bahia_Banderas', 'America/Hermosillo', 'America/Tijuana'],
-    BR: ['America/Sao_Paulo', 'America/Bahia', 'America/Fortaleza', 'America/Recife', 'America/Maceio', 'America/Belem', 'America/Araguaina', 'America/Santarem', 'America/Manaus', 'America/Cuiaba', 'America/Campo_Grande', 'America/Porto_Velho', 'America/Boa_Vista', 'America/Rio_Branco', 'America/Eirunepe', 'America/Noronha']
+    BR: ['America/Sao_Paulo', 'America/Bahia', 'America/Fortaleza', 'America/Recife', 'America/Maceio', 'America/Belem', 'America/Araguaina', 'America/Santarem', 'America/Manaus', 'America/Cuiaba', 'America/Campo_Grande', 'America/Porto_Velho', 'America/Boa_Vista', 'America/Rio_Branco', 'America/Eirunepe', 'America/Noronha'],
+    SK: ['Europe/Bratislava'],
+    CZ: ['Europe/Prague']
   };
-  var LANGS = { MX: ['es-mx'], BR: ['pt-br'] };
+  var LANGS = { MX: ['es-mx'], BR: ['pt-br'], SK: ['sk', 'sk-sk'], CZ: ['cs', 'cs-cz'] };
   var forced = '';
   try { forced = (new URLSearchParams(window.location.search).get('region') || '').toUpperCase(); } catch (e) {}
   var tz = '';

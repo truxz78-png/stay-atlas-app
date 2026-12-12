@@ -125,6 +125,30 @@
       ],
       "active": "principal",
       "consecutive_failures": 0
+    },
+    "barcelo": {
+      "name": "Barceló",
+      "principal": "https://rzekl.com/g/vpzo6yorzq6d70b4f456465bc89443/",
+      "respaldo": null,
+      "pagina_oficial": "https://www.barcelo.com/",
+      "solo_pais": [
+        "MX",
+        "BR"
+      ],
+      "active": "principal",
+      "consecutive_failures": 0
+    },
+    "hauzi": {
+      "name": "Hauzi",
+      "principal": "https://rcpsj.com/g/i2t75blbqed2f8e3e048da5f34c616/",
+      "respaldo": null,
+      "pagina_oficial": "https://www.hauzi.sk/",
+      "solo_pais": [
+        "SK",
+        "CZ"
+      ],
+      "active": "principal",
+      "consecutive_failures": 0
     }
   }
 }
