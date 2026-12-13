@@ -149,6 +149,30 @@
       ],
       "active": "principal",
       "consecutive_failures": 0
+    },
+    "gyg_jetski": {
+      "name": "GetYourGuide - Jet ski",
+      "principal": "https://www.getyourguide.com/s/?q=jet+ski&searchSource=3&src=search_bar&partner_id=UJBYZRU&utm_medium=online_publisher&cmp=stayatlas-jetski",
+      "respaldo": null,
+      "pagina_oficial": "https://www.getyourguide.com/",
+      "active": "principal",
+      "consecutive_failures": 0
+    },
+    "gyg_surf": {
+      "name": "GetYourGuide - Surf",
+      "principal": "https://www.getyourguide.com/s/?q=surf+lessons&searchSource=3&src=search_bar&partner_id=UJBYZRU&utm_medium=online_publisher&cmp=stayatlas-surf",
+      "respaldo": null,
+      "pagina_oficial": "https://www.getyourguide.com/",
+      "active": "principal",
+      "consecutive_failures": 0
+    },
+    "gyg_diving": {
+      "name": "GetYourGuide - Diving",
+      "principal": "https://www.getyourguide.com/s/?q=scuba+diving&searchSource=3&src=search_bar&partner_id=UJBYZRU&utm_medium=online_publisher&cmp=stayatlas-diving",
+      "respaldo": null,
+      "pagina_oficial": "https://www.getyourguide.com/",
+      "active": "principal",
+      "consecutive_failures": 0
     }
   }
 }

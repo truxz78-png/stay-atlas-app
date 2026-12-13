@@ -141,6 +141,17 @@
     align-self:flex-start;
     padding-bottom:1px;
   }
+  .more-partners{border-top:1px solid #D3CCB6;margin-top:6px;}
+  .mp-group{border-bottom:1px solid #D3CCB6;}
+  .mp-group summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 2px;font-family:'Fraunces',serif;font-weight:600;font-size:18px;color:var(--forest-deep);}
+  .mp-group summary::-webkit-details-marker{display:none;}
+  .mp-group summary::after{content:"+";font-family:'Inter',sans-serif;font-size:22px;color:var(--forest);}
+  .mp-group[open] summary::after{content:"\2013";}
+  .mp-group ul{list-style:none;margin:0;padding:0 2px 14px;}
+  .mp-group li{padding:8px 0;}
+  .mp-group li a{font-weight:600;font-size:14.5px;color:var(--forest);border-bottom:1px solid var(--forest);}
+  .mp-group li a b{font-weight:inherit;margin-right:5px;}
+  .mp-group li span{display:block;font-size:13px;color:#5B6A61;margin-top:4px;}
   .ext-note{
     font-size:12px;
     color:#8A8272;
@@ -378,27 +389,6 @@
         <div class="ext-note">Opens partner site</div>
       </div>
 
-      <div class="platform-card" data-only="MX" hidden>
-        <div class="name">PriceTravel</div>
-        <div class="desc">Hotels, flights and vacation packages, built for travelers in Mexico.</div>
-        <a class="go" data-link-id="pricetravel" href="https://ogsib.com/g/z4cgp2zr4d6d70b4f456309f617b02/" target="_blank" rel="noopener">Book on PriceTravel ↗</a>
-        <div class="ext-note">Opens partner site</div>
-      </div>
-
-      <div class="platform-card" data-only="MX,BR" hidden>
-        <div class="name">Barceló</div>
-        <div class="desc">Hotels and all-inclusive resorts from Barceló, from Punta Cana to the Mexican Caribbean.</div>
-        <a class="go" data-link-id="barcelo" href="https://rzekl.com/g/vpzo6yorzq6d70b4f456465bc89443/" target="_blank" rel="noopener">Book on Barceló ↗</a>
-        <div class="ext-note">Opens partner site</div>
-      </div>
-
-      <div class="platform-card" data-only="SK,CZ" hidden>
-        <div class="name">Hauzi</div>
-        <div class="desc">Cottages, apartments, guesthouses and hotels across Slovakia and the Czech Republic.</div>
-        <a class="go" data-link-id="hauzi" href="https://rcpsj.com/g/i2t75blbqed2f8e3e048da5f34c616/" target="_blank" rel="noopener">Book on Hauzi ↗</a>
-        <div class="ext-note">Opens partner site</div>
-      </div>
-
       <div class="platform-card">
         <div class="name">Kayak</div>
         <div class="desc">A powerful search engine that compares prices across hundreds of travel sites at once.</div>
@@ -427,6 +417,29 @@
         <div class="ext-note">Opens partner site</div>
       </div>
 
+    </div>
+
+    <div class="more-block">
+    <div class="section-title group-title">More booking partners</div>
+    <div class="group-sub">More options grouped by what you need. Each link opens the partner's own website ↗</div>
+    <div class="more-partners">
+      <details class="mp-group">
+        <summary>More places to stay</summary>
+        <ul>
+          <li data-only="MX" hidden><a data-link-id="pricetravel" href="https://ogsib.com/g/z4cgp2zr4d6d70b4f456309f617b02/" target="_blank" rel="noopener"><b>PriceTravel</b> ↗</a><span>Hotels, flights and vacation packages, built for travelers in Mexico.</span></li>
+          <li data-only="MX,BR" hidden><a data-link-id="barcelo" href="https://rzekl.com/g/vpzo6yorzq6d70b4f456465bc89443/" target="_blank" rel="noopener"><b>Barceló</b> ↗</a><span>Hotels and all-inclusive resorts from Barceló, from Punta Cana to the Mexican Caribbean.</span></li>
+          <li data-only="SK,CZ" hidden><a data-link-id="hauzi" href="https://rcpsj.com/g/i2t75blbqed2f8e3e048da5f34c616/" target="_blank" rel="noopener"><b>Hauzi</b> ↗</a><span>Cottages, apartments, guesthouses and hotels across Slovakia and the Czech Republic.</span></li>
+        </ul>
+      </details>
+      <details class="mp-group">
+        <summary>Beach &amp; sea activities</summary>
+        <ul>
+          <li data-hide-ru><a data-link-id="gyg_jetski" href="https://www.getyourguide.com/s/?q=jet+ski&searchSource=3&src=search_bar&partner_id=UJBYZRU&utm_medium=online_publisher&cmp=stayatlas-jetski" target="_blank" rel="noopener">Jet ski tours ↗</a><span>Jet ski rides and tours by the sea, on GetYourGuide.</span></li>
+          <li data-hide-ru><a data-link-id="gyg_surf" href="https://www.getyourguide.com/s/?q=surf+lessons&searchSource=3&src=search_bar&partner_id=UJBYZRU&utm_medium=online_publisher&cmp=stayatlas-surf" target="_blank" rel="noopener">Surf lessons ↗</a><span>Surf classes for beginners and beyond, on GetYourGuide.</span></li>
+          <li data-hide-ru><a data-link-id="gyg_diving" href="https://www.getyourguide.com/s/?q=scuba+diving&searchSource=3&src=search_bar&partner_id=UJBYZRU&utm_medium=online_publisher&cmp=stayatlas-diving" target="_blank" rel="noopener">Scuba diving ↗</a><span>Diving trips and try-dive classes, gear included, on GetYourGuide.</span></li>
+        </ul>
+      </details>
+    </div>
     </div>
   </div>
 </section>
@@ -684,6 +697,21 @@
   if (ins) ins.style.display = 'none';
   var nav = document.querySelector('a[href="#insurance"]');
   if (nav) nav.style.display = 'none';
+  document.querySelectorAll('[data-hide-ru]').forEach(function(el) { el.style.display = 'none'; });
+})();
+</script>
+<!-- More booking partners: hide groups with no visible partner -->
+<script type="text/javascript">
+(function() {
+  var any = false;
+  document.querySelectorAll('.mp-group').forEach(function(g) {
+    var shown = Array.prototype.some.call(g.querySelectorAll('li'), function(li) {
+      return !li.hidden && li.style.display !== 'none';
+    });
+    if (!shown) g.style.display = 'none'; else any = true;
+  });
+  var b = document.querySelector('.more-block');
+  if (b && !any) b.style.display = 'none';
 })();
 </script>
 </body>
