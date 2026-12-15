@@ -173,6 +173,38 @@
       "pagina_oficial": "https://www.getyourguide.com/",
       "active": "principal",
       "consecutive_failures": 0
+    },
+    "kiwitaxi_transfers": {
+      "name": "Kiwitaxi (transfers)",
+      "principal": "https://kiwitaxi.tpx.lu/bYdGVll9",
+      "respaldo": null,
+      "pagina_oficial": "https://kiwitaxi.com/",
+      "active": "principal",
+      "consecutive_failures": 0
+    },
+    "welcome_pickups": {
+      "name": "Welcome Pickups",
+      "principal": "https://tpx.lu/SF2lqh1g",
+      "respaldo": null,
+      "pagina_oficial": "https://www.welcomepickups.com/",
+      "active": "principal",
+      "consecutive_failures": 0
+    },
+    "yesim": {
+      "name": "Yesim",
+      "principal": "https://yesim.tpx.lu/pWo3lpzI",
+      "respaldo": null,
+      "pagina_oficial": "https://yesim.app/",
+      "active": "principal",
+      "consecutive_failures": 0
+    },
+    "saily": {
+      "name": "Saily",
+      "principal": "https://saily.tpx.lu/OCQzcZlE",
+      "respaldo": null,
+      "pagina_oficial": "https://saily.com/",
+      "active": "principal",
+      "consecutive_failures": 0
     }
   }
 }
