@@ -41,8 +41,7 @@
   header.hero{
     background:var(--forest-deep);
     color:var(--paper);
-    padding:56px 20px 44px;
-    border-bottom:6px solid var(--brass);
+    padding:56px 20px 30px;
   }
   header.hero .eyebrow{
     font-size:14px;
@@ -63,33 +62,30 @@
   }
 
   nav.jump{
-    background:var(--paper);
-    border-bottom:1px solid #D3CCB6;
-    position:sticky;
-    top:0;
-    z-index:10;
+    background:var(--forest-deep);
+    border-bottom:6px solid var(--brass);
   }
   nav.jump .wrap{
     display:flex;
-    gap:18px;
-    overflow-x:auto;
-    white-space:nowrap;
-    padding-top:12px;
-    padding-bottom:12px;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    padding-top:6px;
+    padding-bottom:26px;
   }
   nav.jump a{
-    font-size:13.5px;
+    font-size:14.5px;
     font-weight:600;
-    color:var(--forest);
-  }
-  nav.jump a{
-    border-bottom:2px solid transparent;
-    padding-bottom:4px;
+    color:var(--brass);
+    border:1.5px solid var(--brass);
+    border-radius:999px;
+    padding:9px 18px;
   }
   nav.jump a.active{
+    background:var(--brass);
     color:var(--forest-deep);
-    border-bottom-color:var(--brass);
   }
+  .more-block{scroll-margin-top:20px;}
 
   [data-only][hidden]{display:none !important;}
   section{padding:40px 20px;scroll-margin-top:48px;}
@@ -334,6 +330,7 @@
 <nav class="jump" aria-label="Sections">
   <div class="wrap">
     <a href="#book">Where to book</a>
+    <a href="#more-partners">More partners</a>
     <a href="#destinations">Destinations</a>
     <a href="#insurance">Insurance</a>
     <a href="#before-you-fly">Before you fly</a>
@@ -419,7 +416,7 @@
 
     </div>
 
-    <div class="more-block">
+    <div class="more-block" id="more-partners">
     <div class="section-title group-title">More booking partners</div>
     <div class="group-sub">More options grouped by what you need. Each link opens the partner's own website ↗</div>
     <div class="more-partners">
@@ -540,35 +537,18 @@
 <script>
   (function(){
     var links = document.querySelectorAll('nav.jump a');
-    var bar = document.querySelector('nav.jump .wrap');
-    var sections = [];
-    links.forEach(function(a){
-      sections.push(document.querySelector(a.getAttribute('href')));
-    });
-    var current = -1;
-    function update(){
-      var y = window.scrollY + 120;
-      var idx = 0;
-      sections.forEach(function(s,i){
-        if(s && s.offsetTop <= y){ idx = i; }
+    function mark(el){
+      links.forEach(function(a){
+        if(a === el){ a.classList.add('active'); a.setAttribute('aria-current','true'); }
+        else { a.classList.remove('active'); a.removeAttribute('aria-current'); }
       });
-      if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4){ idx = sections.length - 1; }
-      if(idx === current){ return; }
-      current = idx;
-      links.forEach(function(a,i){
-        if(i === idx){
-          a.classList.add('active');
-          a.setAttribute('aria-current','true');
-        } else {
-          a.classList.remove('active');
-          a.removeAttribute('aria-current');
-        }
-      });
-      if(bar){ bar.scrollLeft = links[idx].offsetLeft - 20; }
     }
-    window.addEventListener('scroll', update, {passive:true});
-    window.addEventListener('load', update);
-    update();
+    links.forEach(function(a){
+      a.addEventListener('click', function(){ mark(a); });
+    });
+    var start = links[0];
+    links.forEach(function(a){ if(a.getAttribute('href') === window.location.hash){ start = a; } });
+    if(start){ mark(start); }
   })();
 </script>
 <script type="text/javascript">
@@ -726,6 +706,8 @@
   });
   var b = document.querySelector('.more-block');
   if (b && !any) b.style.display = 'none';
+  var p = document.querySelector('nav.jump a[href="#more-partners"]');
+  if (p && !any) p.style.display = 'none';
 })();
 </script>
 </body>
