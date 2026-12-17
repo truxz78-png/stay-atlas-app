@@ -205,6 +205,22 @@
       "pagina_oficial": "https://saily.com/",
       "active": "principal",
       "consecutive_failures": 0
+    },
+    "gettransfer": {
+      "name": "GetTransfer",
+      "principal": "https://gettransfer.tpx.lu/ha4UNWAr",
+      "respaldo": null,
+      "pagina_oficial": "https://gettransfer.com/",
+      "active": "principal",
+      "consecutive_failures": 0
+    },
+    "gigsky": {
+      "name": "GigSky",
+      "principal": "https://gigsky.tpx.lu/2SnR49j9",
+      "respaldo": null,
+      "pagina_oficial": "https://www.gigsky.com/",
+      "active": "principal",
+      "consecutive_failures": 0
     }
   }
 }
