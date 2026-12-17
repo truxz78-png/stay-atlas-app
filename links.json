@@ -221,6 +221,14 @@
       "pagina_oficial": "https://www.gigsky.com/",
       "active": "principal",
       "consecutive_failures": 0
+    },
+    "airhelp": {
+      "name": "AirHelp",
+      "principal": "https://airhelp.tpx.lu/nnO8X81W",
+      "respaldo": null,
+      "pagina_oficial": "https://www.airhelp.com/",
+      "active": "principal",
+      "consecutive_failures": 0
     }
   }
 }
