@@ -1,4 +1,4 @@
-const CACHE_NAME = "stay-atlas-v2";
+const CACHE_NAME = "stay-atlas-v3";
 const urlsToCache = [
   "/stay-atlas-app/",
   "/stay-atlas-app/index.html",
@@ -24,6 +24,7 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  if (new URL(event.request.url).pathname.indexOf("/video/") !== -1) return;
   event.respondWith(
     fetch(event.request)
       .then((response) => {

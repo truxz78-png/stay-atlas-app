@@ -315,15 +315,26 @@
     color:#8A8272;
   }
   footer p{margin:0 auto 6px;max-width:52ch;}
+  header.hero{position:relative;}
+  .lang-btn{position:absolute;top:14px;right:14px;background:transparent;color:var(--paper);border:1px solid var(--brass);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
+  .lang-btn[hidden]{display:none !important;}
+  .vid-btn{display:inline-flex;align-items:center;gap:8px;margin-top:20px;background:transparent;color:var(--paper);border:1px solid var(--brass);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;}
+  .vid-btn .vid-ico{color:var(--brass);font-size:12px;}
+  .vid-ov{position:fixed;inset:0;z-index:9999;background:rgba(8,14,24,.92);display:flex;align-items:center;justify-content:center;padding:16px;}
+  .vid-ov[hidden]{display:none !important;}
+  .vid-ov video{max-width:100%;max-height:100%;width:auto;height:auto;aspect-ratio:9/16;border-radius:14px;background:#000;}
+  .vid-x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--brass);background:rgba(8,14,24,.7);color:#fff;font-size:20px;line-height:1;cursor:pointer;}
 </style>
 </head>
 <body>
 
 <header class="hero">
+  <button type="button" id="lang-btn" class="lang-btn notranslate" translate="no" hidden aria-label="Change language"></button>
   <div class="wrap">
     <div class="eyebrow">STAY ATLAS</div>
     <h1>Find your stay, anywhere in the world.</h1>
     <p>Compare trusted booking platforms by region and specialty, then book directly with the one that fits your trip.</p>
+    <button type="button" class="vid-btn" id="vid-open"><span class="vid-ico notranslate" translate="no" aria-hidden="true">&#9654;</span><span>See how it works</span></button>
   </div>
 </header>
 
@@ -585,6 +596,7 @@
         if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
         var tag = node.parentNode.nodeName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
+        if (node.parentNode.closest && node.parentNode.closest('.notranslate')) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     });
@@ -612,7 +624,19 @@
   window.addEventListener('load', function() {
     var saved = null;
     try { saved = localStorage.getItem('stayatlas_lang'); } catch(e) {}
-    var lang = saved || getBrowserLang();
+    var phone = getBrowserLang();
+    try { var q = new URLSearchParams(location.search).get('lang'); if (q) { saved = q.toLowerCase(); localStorage.setItem('stayatlas_lang', saved); } } catch(e) {}
+    var lang = saved || phone;
+    var btn = document.getElementById('lang-btn');
+    if (btn && phone !== 'en') {
+      var other = (lang === 'en') ? phone : 'en';
+      btn.textContent = '\uD83C\uDF10 ' + lang.toUpperCase();
+      btn.hidden = false;
+      btn.addEventListener('click', function() {
+        try { localStorage.setItem('stayatlas_lang', other); } catch(e) {}
+        var u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.toString());
+      });
+    }
     setTimeout(function(){ translatePage(lang); }, 300);
   });
 })();
@@ -716,6 +740,23 @@
   if (b && !any) b.style.display = 'none';
   var p = document.querySelector('nav.jump a[href="#more-partners"]');
   if (p && !any) p.style.display = 'none';
+})();
+</script>
+<div class="vid-ov" id="vid-ov" hidden role="dialog" aria-label="Video">
+  <button type="button" class="vid-x notranslate" id="vid-close" translate="no" aria-label="Close">&#10005;</button>
+  <video id="vid-el" controls playsinline preload="none" src="video/stay-atlas-promo.mp4"></video>
+</div>
+<script>
+(function(){
+  var ov = document.getElementById('vid-ov'), v = document.getElementById('vid-el');
+  var openB = document.getElementById('vid-open'), closeB = document.getElementById('vid-close');
+  if (!ov || !v || !openB) return;
+  function close(){ try { v.pause(); v.currentTime = 0; } catch(e) {} ov.hidden = true; document.body.style.overflow = ''; }
+  openB.addEventListener('click', function(){ ov.hidden = false; document.body.style.overflow = 'hidden'; var p = v.play(); if (p && p.catch) p.catch(function(){}); });
+  closeB.addEventListener('click', close);
+  ov.addEventListener('click', function(e){ if (e.target === ov) close(); });
+  v.addEventListener('ended', close);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !ov.hidden) close(); });
 })();
 </script>
 </body>
