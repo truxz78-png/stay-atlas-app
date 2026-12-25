@@ -1,6 +1,9 @@
 name: Check Translation
 
 on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'privacy.html', 'terms.html', 'tools/check_translation.py']
   schedule:
     - cron: '23 13 * * *'
   workflow_dispatch:

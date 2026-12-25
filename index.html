@@ -324,6 +324,20 @@
   .vid-ov[hidden]{display:none !important;}
   .vid-ov video{max-width:100%;max-height:100%;width:auto;height:auto;aspect-ratio:9/16;border-radius:14px;background:#000;}
   .vid-x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--brass);background:rgba(8,14,24,.7);color:#fff;font-size:20px;line-height:1;cursor:pointer;}
+  .lang-ov{position:fixed;inset:0;z-index:10000;background:rgba(8,14,24,.6);display:flex;align-items:flex-end;justify-content:center;}
+  .lang-ov[hidden]{display:none !important;}
+  .lang-sheet{background:var(--paper);color:var(--ink);width:100%;max-width:480px;max-height:82vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden;}
+  .lang-top{display:flex;gap:10px;align-items:center;padding:14px 14px 10px;border-bottom:1px solid var(--paper-dim);}
+  .lang-q{flex:1;font-size:16px;padding:10px 14px;border:1px solid var(--paper-dim);border-radius:999px;background:#fff;color:var(--ink);font-family:inherit;}
+  .lang-x{width:42px;height:42px;border-radius:50%;border:1px solid var(--brass);background:transparent;color:var(--forest-deep);font-size:18px;cursor:pointer;}
+  .lang-list{list-style:none;margin:0;padding:6px 0 18px;overflow-y:auto;}
+  .lang-list li[hidden]{display:none;}
+  .lang-none{margin:0;padding:12px 20px 4px;font-size:14px;color:#7a828a;}
+  .lang-none[hidden]{display:none;}
+  .lang-list button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 20px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;text-align:left;cursor:pointer;}
+  .lang-list button .le{font-size:13px;color:#7a828a;}
+  .lang-list button.on{background:var(--forest-deep);color:var(--paper);}
+  .lang-list button.on .le{color:var(--brass);}
 </style>
 </head>
 <body>
@@ -573,21 +587,173 @@
 <script type="text/javascript">
 (function() {
   var SKIP_WORDS = ['stay atlas', 'booking.com', 'agoda', 'expedia', 'hotels.com', 'vrbo', 'trip.com', 'kayak', 'intui.travel', 'getyourguide', 'safetywing', 'kiwitaxi', 'wegotrip', 'pricetravel', 'barceló', 'barcelo', 'hauzi', 'welcome pickups', 'yesim', 'saily', 'gettransfer', 'gigsky', 'airhelp'];
-  function isSkippable(text) {
-    var clean = text.trim().toLowerCase();
-    return SKIP_WORDS.indexOf(clean) !== -1;
+  /* LANGS-START: orden = ingles, espanol, grandes economias, luego el resto por nombre en ingles */
+  var LANGS = [
+    ['en','English','English'],
+    ['es','Español','Spanish'],
+    ['zh-CN','中文 (简体)','Chinese (Simplified)'],
+    ['ja','日本語','Japanese'],
+    ['de','Deutsch','German'],
+    ['fr','Français','French'],
+    ['pt','Português (Brasil)','Portuguese (Brazil)'],
+    ['it','Italiano','Italian'],
+    ['ko','한국어','Korean'],
+    ['ru','Русский','Russian'],
+    ['ar','العربية','Arabic'],
+    ['hi','हिन्दी','Hindi'],
+    ['nl','Nederlands','Dutch'],
+    ['sv','Svenska','Swedish'],
+    ['no','Norsk','Norwegian'],
+    ['da','Dansk','Danish'],
+    ['fi','Suomi','Finnish'],
+    ['zh-TW','中文 (繁體)','Chinese (Traditional)'],
+    ['pl','Polski','Polish'],
+    ['tr','Türkçe','Turkish'],
+    ['iw','עברית','Hebrew'],
+    ['pt-PT','Português (Portugal)','Portuguese (Portugal)'],
+    ['id','Bahasa Indonesia','Indonesian'],
+    ['cs','Čeština','Czech'],
+    ['el','Ελληνικά','Greek'],
+    ['hu','Magyar','Hungarian'],
+    ['ro','Română','Romanian'],
+    ['uk','Українська','Ukrainian'],
+    ['th','ไทย','Thai'],
+    ['vi','Tiếng Việt','Vietnamese'],
+    ['ms','Bahasa Melayu','Malay'],
+    ['af','Afrikaans','Afrikaans'],
+    ['sq','Shqip','Albanian'],
+    ['am','አማርኛ','Amharic'],
+    ['hy','Հայերեն','Armenian'],
+    ['as','অসমীয়া','Assamese'],
+    ['ay','Aymar aru','Aymara'],
+    ['az','Azərbaycan','Azerbaijani'],
+    ['bm','Bamanankan','Bambara'],
+    ['eu','Euskara','Basque'],
+    ['be','Беларуская','Belarusian'],
+    ['bn','বাংলা','Bengali'],
+    ['bho','भोजपुरी','Bhojpuri'],
+    ['bs','Bosanski','Bosnian'],
+    ['bg','Български','Bulgarian'],
+    ['ca','Català','Catalan'],
+    ['ceb','Cebuano','Cebuano'],
+    ['ny','Chichewa','Chichewa'],
+    ['co','Corsu','Corsican'],
+    ['hr','Hrvatski','Croatian'],
+    ['dv','ދިވެހި','Dhivehi'],
+    ['doi','डोगरी','Dogri'],
+    ['eo','Esperanto','Esperanto'],
+    ['et','Eesti','Estonian'],
+    ['ee','Eʋegbe','Ewe'],
+    ['tl','Filipino','Filipino'],
+    ['fy','Frysk','Frisian'],
+    ['gl','Galego','Galician'],
+    ['ka','ქართული','Georgian'],
+    ['gn','Avañeʼẽ','Guarani'],
+    ['gu','ગુજરાતી','Gujarati'],
+    ['ht','Kreyòl ayisyen','Haitian Creole'],
+    ['ha','Hausa','Hausa'],
+    ['haw','ʻŌlelo Hawaiʻi','Hawaiian'],
+    ['hmn','Hmoob','Hmong'],
+    ['is','Íslenska','Icelandic'],
+    ['ig','Igbo','Igbo'],
+    ['ilo','Ilokano','Ilocano'],
+    ['ga','Gaeilge','Irish'],
+    ['jw','Basa Jawa','Javanese'],
+    ['kn','ಕನ್ನಡ','Kannada'],
+    ['kk','Қазақ тілі','Kazakh'],
+    ['km','ខ្មែរ','Khmer'],
+    ['rw','Kinyarwanda','Kinyarwanda'],
+    ['gom','कोंकणी','Konkani'],
+    ['kri','Krio','Krio'],
+    ['ku','Kurdî','Kurdish (Kurmanji)'],
+    ['ckb','کوردی','Kurdish (Sorani)'],
+    ['ky','Кыргызча','Kyrgyz'],
+    ['lo','ລາວ','Lao'],
+    ['la','Latina','Latin'],
+    ['lv','Latviešu','Latvian'],
+    ['ln','Lingála','Lingala'],
+    ['lt','Lietuvių','Lithuanian'],
+    ['lg','Luganda','Luganda'],
+    ['lb','Lëtzebuergesch','Luxembourgish'],
+    ['mk','Македонски','Macedonian'],
+    ['mai','मैथिली','Maithili'],
+    ['mg','Malagasy','Malagasy'],
+    ['ml','മലയാളം','Malayalam'],
+    ['mt','Malti','Maltese'],
+    ['mi','Māori','Maori'],
+    ['mr','मराठी','Marathi'],
+    ['mni-Mtei','ꯃꯤꯇꯩꯂꯣꯟ','Meiteilon (Manipuri)'],
+    ['lus','Mizo ṭawng','Mizo'],
+    ['mn','Монгол','Mongolian'],
+    ['my','မြန်မာ','Myanmar (Burmese)'],
+    ['ne','नेपाली','Nepali'],
+    ['or','ଓଡ଼ିଆ','Odia'],
+    ['om','Afaan Oromoo','Oromo'],
+    ['ps','پښتو','Pashto'],
+    ['fa','فارسی','Persian'],
+    ['pa','ਪੰਜਾਬੀ','Punjabi'],
+    ['qu','Runasimi','Quechua'],
+    ['sm','Gagana Samoa','Samoan'],
+    ['sa','संस्कृतम्','Sanskrit'],
+    ['gd','Gàidhlig','Scots Gaelic'],
+    ['nso','Sepedi','Sepedi'],
+    ['sr','Српски','Serbian'],
+    ['st','Sesotho','Sesotho'],
+    ['sn','chiShona','Shona'],
+    ['sd','سنڌي','Sindhi'],
+    ['si','සිංහල','Sinhala'],
+    ['sk','Slovenčina','Slovak'],
+    ['sl','Slovenščina','Slovenian'],
+    ['so','Soomaali','Somali'],
+    ['su','Basa Sunda','Sundanese'],
+    ['sw','Kiswahili','Swahili'],
+    ['tg','Тоҷикӣ','Tajik'],
+    ['ta','தமிழ்','Tamil'],
+    ['tt','Татарча','Tatar'],
+    ['te','తెలుగు','Telugu'],
+    ['ti','ትግርኛ','Tigrinya'],
+    ['ts','Xitsonga','Tsonga'],
+    ['tk','Türkmençe','Turkmen'],
+    ['ak','Twi','Twi'],
+    ['ug','ئۇيغۇرچە','Uyghur'],
+    ['ur','اردو','Urdu'],
+    ['uz','Oʻzbekcha','Uzbek'],
+    ['cy','Cymraeg','Welsh'],
+    ['xh','isiXhosa','Xhosa'],
+    ['yi','ייִדיש','Yiddish'],
+    ['yo','Yorùbá','Yoruba'],
+    ['zu','isiZulu','Zulu']
+  ];
+  /* LANGS-END */
+  var ALIAS = {'he':'iw','fil':'tl','nb':'no','nn':'no','jv':'jw','zh':'zh-CN','zh-hk':'zh-TW','zh-mo':'zh-TW','zh-hant':'zh-TW','zh-sg':'zh-CN','zh-hans':'zh-CN','pt-br':'pt','mni':'mni-Mtei','in':'id','ji':'yi'};
+  var KEY = 'stayatlas_lang';
+  function find(code) {
+    for (var i = 0; i < LANGS.length; i++) { if (LANGS[i][0].toLowerCase() === code) return LANGS[i][0]; }
+    return null;
   }
+  function norm(c) {
+    if (!c) return null;
+    c = String(c).toLowerCase().replace('_', '-');
+    if (ALIAS[c]) return ALIAS[c];
+    var f = find(c); if (f) return f;
+    if (c.indexOf('zh-') === 0 && c.indexOf('hant') !== -1) return 'zh-TW';
+    var base = c.split('-')[0];
+    if (ALIAS[base]) return ALIAS[base];
+    return find(base);
+  }
+  function phoneLang() {
+    var list = [];
+    try { list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || navigator.userLanguage]; } catch(e) {}
+    for (var i = 0; i < list.length; i++) { var n = norm(list[i]); if (n) return n; }
+    return 'en';
+  }
+  function label(c) { return (c === 'zh-TW' || c === 'pt-PT') ? c.toUpperCase() : c.split('-')[0].toUpperCase(); }
+  function isSkippable(text) { return SKIP_WORDS.indexOf(text.trim().toLowerCase()) !== -1; }
   function fixCase(original, translated) {
     if (!translated) return translated;
-    var firstChar = original.trim().charAt(0);
-    if (firstChar && firstChar === firstChar.toUpperCase() && firstChar !== firstChar.toLowerCase()) {
-      return translated.charAt(0).toUpperCase() + translated.slice(1);
-    }
+    var f = original.trim().charAt(0);
+    if (f && f === f.toUpperCase() && f !== f.toLowerCase()) return translated.charAt(0).toUpperCase() + translated.slice(1);
     return translated;
-  }
-  function getBrowserLang() {
-    var lang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-    return lang.split('-')[0];
   }
   function getTextNodes(root) {
     var nodes = [];
@@ -605,39 +771,121 @@
     return nodes;
   }
   function translateText(text, lang) {
-    var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=' + lang + '&dt=t&q=' + encodeURIComponent(text);
-    return fetch(url).then(function(r){ return r.json(); }).then(function(data){
-      return data[0].map(function(seg){ return seg[0]; }).join('');
+    var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=' + encodeURIComponent(lang) + '&dt=t&q=' + encodeURIComponent(text);
+    return fetch(url).then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function(data) {
+      return data[0].map(function(seg) { return seg[0]; }).join('');
     });
   }
+  function loadCache(lang) { try { return JSON.parse(localStorage.getItem('stayatlas_tr_' + lang) || '{}') || {}; } catch(e) { return {}; } }
+  function saveCache(lang, c) { try { localStorage.setItem('stayatlas_tr_' + lang, JSON.stringify(c)); } catch(e) {} }
+  function put(node, key, value) { node.nodeValue = node.nodeValue.replace(key, value); }
   function translatePage(lang) {
     if (lang === 'en') return;
-    var nodes = getTextNodes(document.body);
-    nodes.forEach(function(node) {
-      var original = node.nodeValue;
-      if (isSkippable(original)) return;
-      translateText(original, lang).then(function(translated) {
-        if (translated) node.nodeValue = fixCase(original, translated);
-      }).catch(function(){});
+    var cache = loadCache(lang), groups = {}, keys = [];
+    getTextNodes(document.body).forEach(function(node) {
+      var o = node.nodeValue;
+      if (isSkippable(o)) return;
+      var key = o.trim();
+      if (cache[key]) { put(node, key, cache[key]); return; }
+      if (!groups[key]) { groups[key] = []; keys.push(key); }
+      groups[key].push(node);
     });
+    if (!keys.length) return;
+    /* Varios textos en una sola consulta (separados por salto de linea): menos consultas, menos bloqueos de Google */
+    var chunks = [], cur = [], size = 0;
+    keys.forEach(function(k) {
+      if (cur.length && (size + k.length > 1500 || cur.length >= 40)) { chunks.push(cur); cur = []; size = 0; }
+      cur.push(k); size += k.length + 1;
+    });
+    if (cur.length) chunks.push(cur);
+    var dirty = 0;
+    function apply(key, t) {
+      if (!t) return;
+      var v = fixCase(key, t.trim());
+      cache[key] = v;
+      groups[key].forEach(function(n) { put(n, key, v); });
+      if (++dirty % 20 === 0) saveCache(lang, cache);
+    }
+    function retry(fn, tries) {
+      return fn().catch(function(err) {
+        if (tries <= 0 || err.message === 'mismatch') throw err;
+        return new Promise(function(res) { setTimeout(res, 1500 * (3 - tries)); }).then(function() { return retry(fn, tries - 1); });
+      });
+    }
+    function one(key) { return retry(function() { return translateText(key.replace(/\s*\n\s*/g, ' '), lang); }, 2).then(function(t) { apply(key, t); }).catch(function() {}); }
+    function doChunk(list) {
+      var text = list.map(function(k) { return k.replace(/\s*\n\s*/g, ' '); }).join('\n');
+      return retry(function() {
+        return translateText(text, lang).then(function(out) {
+          var lines = out.split('\n');
+          if (lines.length !== list.length) throw new Error('mismatch');
+          return lines;
+        });
+      }, 2).then(function(lines) {
+        list.forEach(function(k, i) { apply(k, lines[i]); });
+      }).catch(function() {
+        var p = Promise.resolve();
+        list.forEach(function(k) { p = p.then(function() { return one(k); }); });
+        return p;
+      });
+    }
+    var next = 0;
+    function worker() {
+      if (next >= chunks.length) return Promise.resolve();
+      return doChunk(chunks[next++]).then(worker);
+    }
+    Promise.all([worker(), worker(), worker()]).then(function() { saveCache(lang, cache); });
+  }
+  function choose(code) {
+    try { localStorage.setItem(KEY, code); } catch(e) {}
+    try { var u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.toString()); } catch(e) { location.reload(); }
+  }
+  function buildPicker(current) {
+    var ov = document.createElement('div');
+    ov.className = 'lang-ov notranslate'; ov.setAttribute('translate', 'no'); ov.hidden = true;
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Language');
+    var html = '<div class="lang-sheet"><div class="lang-top"><input type="search" class="lang-q" placeholder="&#128269;" aria-label="Search language" autocomplete="off"><button type="button" class="lang-x" aria-label="Close">&#10005;</button></div><p class="lang-none" hidden>Not available yet. Choose another language:</p><ul class="lang-list">';
+    LANGS.forEach(function(l) {
+      html += '<li><button type="button" data-code="' + l[0] + '"' + (l[0] === current ? ' class="on"' : '') + '><span class="ln">' + l[1] + '</span><span class="le">' + l[2] + '</span></button></li>';
+    });
+    html += '</ul></div>';
+    ov.innerHTML = html;
+    document.body.appendChild(ov);
+    var q = ov.querySelector('.lang-q');
+    function close() { ov.hidden = true; document.body.style.overflow = ''; }
+    ov.addEventListener('click', function(e) {
+      if (e.target === ov || e.target.closest('.lang-x')) { close(); return; }
+      var b = e.target.closest('button[data-code]');
+      if (b) { var c = b.getAttribute('data-code'); if (c === current) close(); else choose(c); }
+    });
+    q.addEventListener('input', function() {
+      var t = q.value.trim().toLowerCase();
+      ov.querySelectorAll('.lang-list li').forEach(function(li) { li.hidden = t && li.textContent.toLowerCase().indexOf(t) === -1 && li.firstChild.getAttribute('data-code').toLowerCase().indexOf(t) !== 0; });
+      var lis = ov.querySelectorAll('.lang-list li'), shown = 0;
+      lis.forEach(function(li) { if (!li.hidden) shown++; });
+      var none = ov.querySelector('.lang-none'); none.hidden = !(t && !shown);
+      if (t && !shown) { for (var i = 0; i < 6 && i < lis.length; i++) lis[i].hidden = false; }
+    });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && !ov.hidden) close(); });
+    return function open() {
+      ov.hidden = false; document.body.style.overflow = 'hidden'; q.value = ''; q.dispatchEvent(new Event('input'));
+      var on = ov.querySelector('.on'); if (on && on.scrollIntoView) on.scrollIntoView({block: 'center'});
+    };
   }
   window.addEventListener('load', function() {
     var saved = null;
-    try { saved = localStorage.getItem('stayatlas_lang'); } catch(e) {}
-    var phone = getBrowserLang();
-    try { var q = new URLSearchParams(location.search).get('lang'); if (q) { saved = q.toLowerCase(); localStorage.setItem('stayatlas_lang', saved); } } catch(e) {}
-    var lang = saved || phone;
+    try { saved = norm(localStorage.getItem(KEY)); } catch(e) {}
+    try { var p = norm(new URLSearchParams(location.search).get('lang')); if (p) { saved = p; localStorage.setItem(KEY, p); } } catch(e) {}
+    var lang = saved || phoneLang();
+    try { document.documentElement.lang = lang; } catch(e) {}
     var btn = document.getElementById('lang-btn');
-    if (btn && phone !== 'en') {
-      var other = (lang === 'en') ? phone : 'en';
-      btn.textContent = '\uD83C\uDF10 ' + lang.toUpperCase();
+    if (btn) {
+      btn.textContent = '\uD83C\uDF10 ' + label(lang);
       btn.hidden = false;
-      btn.addEventListener('click', function() {
-        try { localStorage.setItem('stayatlas_lang', other); } catch(e) {}
-        var u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.toString());
-      });
+      var open = buildPicker(lang);
+      btn.addEventListener('click', open);
     }
-    setTimeout(function(){ translatePage(lang); }, 300);
+    setTimeout(function() { translatePage(lang); }, 300);
   });
 })();
 </script>

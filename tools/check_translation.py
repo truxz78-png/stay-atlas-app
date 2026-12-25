@@ -1,13 +1,16 @@
+import datetime
 import json
+import re
 import sys
 import time
 import urllib.error
 import urllib.request
 
-LANGUAGES = ["es", "ar", "zh-CN"]
-BASE = "https://truxz78-png.github.io/stay-atlas-app/"
+# Revisa el traductor de Stay Atlas en cada cambio y cada dia.
+# Lee los archivos del repositorio (no la pagina publicada), asi sirve justo despues de subir un cambio.
 PAGES = ["index.html", "privacy.html", "terms.html"]
 HEADERS = {"User-Agent": "Mozilla/5.0"}
+MIN_LANGS = 100
 
 
 def fetch(url):
@@ -18,7 +21,7 @@ def fetch(url):
 
 def check_translator(lang):
     url = ("https://translate.googleapis.com/translate_a/single"
-           "?client=gtx&sl=en&tl=" + lang + "&dt=t&q=Hello")
+           "?client=gtx&sl=en&tl=" + lang + "&dt=t&q=Find%20your%20stay")
     try:
         data = json.loads(fetch(url))
         text = "".join(seg[0] for seg in data[0] if seg and seg[0]).strip()
@@ -38,11 +41,46 @@ def check_translator(lang):
         return "fail"
 
 
+def check_lang_list(html):
+    problems = 0
+    m = re.search(r"LANGS-START.*?var LANGS = \[(.*?)\];\s*/\* LANGS-END", html, re.S)
+    if not m:
+        print("FAIL: no se encontro la lista de idiomas (LANGS) en index.html")
+        return 1, []
+    rows = re.findall(r"\['([^']+)','([^']*)','([^']*)'\]", m.group(1))
+    codes = [r[0] for r in rows]
+    print("Idiomas en el menu: " + str(len(codes)))
+    if len(codes) < MIN_LANGS:
+        print("FAIL: hay menos de " + str(MIN_LANGS) + " idiomas")
+        problems += 1
+    if codes[:2] != ["en", "es"]:
+        print("FAIL: el orden debe empezar con ingles y luego espanol (hay " + ", ".join(codes[:2]) + ")")
+        problems += 1
+    dup = sorted(set(c for c in codes if codes.count(c) > 1))
+    if dup:
+        print("FAIL: idiomas repetidos: " + ", ".join(dup))
+        problems += 1
+    empty = [r[0] for r in rows if not r[1].strip() or not r[2].strip()]
+    if empty:
+        print("FAIL: idiomas sin nombre: " + ", ".join(empty))
+        problems += 1
+    for need in ['id="lang-btn"', "buildPicker", "stayatlas_tr_", "phoneLang"]:
+        if need not in html:
+            print("FAIL: falta una parte del traductor en index.html: " + need)
+            problems += 1
+    if not problems:
+        print("OK: lista de idiomas correcta (ingles, espanol y luego el resto, sin repetidos)")
+    return problems, codes
+
+
 def main():
     problems = 0
+    html_index = ""
     for page in PAGES:
         try:
-            html = fetch(BASE + page)
+            html = open(page, encoding="utf-8").read()
+            if page == "index.html":
+                html_index = html
             if "translate_a/single" in html and 'content="notranslate"' in html:
                 print("OK: " + page + " tiene el traductor")
             else:
@@ -52,19 +90,26 @@ def main():
             print("FAIL (no se pudo abrir " + page + "): " + str(e))
             problems += 1
 
+    p, codes = check_lang_list(html_index)
+    problems += p
+
+    # Prueba real con Google: espanol y 2 idiomas que cambian cada dia, asi en dos meses se prueban todos.
+    sample = ["es"]
+    others = [c for c in codes if c not in ("en", "es")]
+    if others:
+        day = datetime.date.today().toordinal()
+        sample += [others[(day * 2) % len(others)], others[(day * 2 + 1) % len(others)]]
     results = []
-    for lang in LANGUAGES:
+    for lang in sample:
         results.append(check_translator(lang))
-        if results[-1] == "ok":
-            break
-        time.sleep(5)
-    if "ok" in results:
-        print("OK: el traductor responde")
-    elif "fail" in results:
+        time.sleep(3)
+    if "fail" in results:
         print("FAIL: el traductor dio un error real")
         problems += 1
+    elif "ok" in results:
+        print("OK: el traductor responde")
     else:
-        print("AVISO: Google estaba ocupado con GitHub y no se pudo probar hoy. Se vuelve a probar manana.")
+        print("AVISO: Google estaba ocupado con GitHub y no se pudo probar hoy. Se vuelve a probar en la proxima revision.")
 
     sys.exit(1 if problems else 0)
 
