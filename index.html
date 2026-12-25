@@ -781,12 +781,17 @@
   function put(node, key, value) { node.nodeValue = node.nodeValue.replace(key, value); }
   function translatePage(lang) {
     if (lang === 'en') return;
+    /* Primero la traduccion guardada en el propio sitio (i18n/), sin depender de Google en el telefono */
+    fetch('i18n/' + lang + '.json', {cache: 'no-cache'}).then(function(r) { return r.ok ? r.json() : {}; }).catch(function() { return {}; }).then(function(pre) { runTranslate(lang, pre || {}); });
+  }
+  function runTranslate(lang, pre) {
     var cache = loadCache(lang), groups = {}, keys = [];
     getTextNodes(document.body).forEach(function(node) {
       var o = node.nodeValue;
       if (isSkippable(o)) return;
       var key = o.trim();
-      if (cache[key]) { put(node, key, cache[key]); return; }
+      var have = pre[key] || cache[key];
+      if (have) { put(node, key, have); return; }
       if (!groups[key]) { groups[key] = []; keys.push(key); }
       groups[key].push(node);
     });

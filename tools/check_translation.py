@@ -73,6 +73,40 @@ def check_lang_list(html):
     return problems, codes
 
 
+def check_prebuilt(codes):
+    # Traducciones guardadas en i18n/ (las hace el robot Build Translations). Solo avisa, no falla.
+    import os
+    try:
+        sys.path.insert(0, "tools")
+        import build_translations as bt
+        keys = bt.page_keys(open("index.html", encoding="utf-8").read())
+    except Exception as e:
+        print("AVISO: no se pudo leer los textos de la pagina: " + str(e))
+        return
+    full, partial, missing = 0, [], []
+    for c in codes:
+        if c == "en":
+            continue
+        path = os.path.join("i18n", c + ".json")
+        if not os.path.exists(path):
+            missing.append(c)
+            continue
+        try:
+            have = json.load(open(path, encoding="utf-8"))
+        except Exception:
+            missing.append(c)
+            continue
+        n = sum(1 for k in keys if k in have)
+        if n == len(keys):
+            full += 1
+        else:
+            partial.append(c + " " + str(n) + "/" + str(len(keys)))
+    print("Traducciones guardadas completas: " + str(full) + " de " + str(len(codes) - 1) + " idiomas")
+    if partial:
+        print("AVISO: incompletas (el robot las termina en la proxima corrida): " + ", ".join(partial[:15]))
+    if missing:
+        print("AVISO: sin archivo todavia: " + str(len(missing)) + " idiomas")
+
 def main():
     problems = 0
     html_index = ""
@@ -92,6 +126,7 @@ def main():
 
     p, codes = check_lang_list(html_index)
     problems += p
+    check_prebuilt(codes)
 
     # Prueba real con Google: espanol y 2 idiomas que cambian cada dia, asi en dos meses se prueban todos.
     sample = ["es"]
